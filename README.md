@@ -16,7 +16,10 @@ SpendWise is a personal expense management web application built using Java and 
 ## Application Screenshots
 
 ### Dashboard
-![SpendWise Dashboard](screenshots/dashboard.png)
+![SpendWise Dashboard](Screenshot%202026-11-29%20140655.png)
+
+### Transactions
+![SpendWise Transactions](Screenshot%202026-11-29%20140721.png)
 
 ## Tech Stack
 
