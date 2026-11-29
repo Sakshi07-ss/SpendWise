@@ -1,0 +1,171 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SpendWise | Budgets</title>
+    <link rel="stylesheet" href="/style.css">
+    <script src="/app.js" defer></script>
+</head>
+<body data-page="budget">
+
+<div class="dashboard">
+    <aside class="sidebar">
+        <a href="/" class="brand">
+            <span class="brand-icon">S</span>
+            <span>SpendWise<span class="brand-dot">.</span></span>
+        </a>
+
+        <p class="menu-label">WORKSPACE</p>
+        <nav class="navigation">
+            <a href="/" class="nav-link"><span>▦</span> Dashboard</a>
+            <a href="/transactions" class="nav-link"><span>↔</span> Transactions</a>
+            <a href="/categories" class="nav-link"><span>◈</span> Categories</a>
+            <a href="/budget" class="nav-link active"><span>◷</span> Budgets</a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <div class="sidebar-glow"></div>
+            <p>YOUR MONEY. YOUR CONTROL.</p>
+            <span>Make every rupee count.</span>
+        </div>
+    </aside>
+
+    <main class="main-content">
+        <header class="topbar">
+            <div>
+                <p class="eyebrow">PLAN. TRACK. SAVE.</p>
+                <h1>Monthly Budgets <span class="heading-spark">✦</span></h1>
+                <p class="muted">Set limits and keep your spending on track.</p>
+            </div>
+        </header>
+
+        <section class="stats-grid">
+            <article class="stat-card stat-purple">
+                <div class="stat-header">
+                    <span>Total Budget</span>
+                    <span class="stat-icon">₹</span>
+                </div>
+                <h2 id="totalBudget">₹0.00</h2>
+                <p>Selected month's budget</p>
+            </article>
+
+            <article class="stat-card stat-mint">
+                <div class="stat-header">
+                    <span>Total Spent</span>
+                    <span class="stat-icon">↗</span>
+                </div>
+                <h2 id="budgetSpent">₹0.00</h2>
+                <p>Recorded expenses</p>
+            </article>
+
+            <article class="stat-card stat-orange">
+                <div class="stat-header">
+                    <span>Remaining</span>
+                    <span class="stat-icon">✦</span>
+                </div>
+                <h2 id="budgetRemaining">₹0.00</h2>
+                <p>Budget left to spend</p>
+            </article>
+        </section>
+
+        <section class="content-grid budget-layout">
+            <article class="panel">
+                <div class="panel-header">
+                    <div>
+                        <p class="eyebrow">SET YOUR LIMITS</p>
+                        <h2>Create a Budget</h2>
+                    </div>
+                    <span class="panel-emoji">◷</span>
+                </div>
+
+                <form id="budgetForm">
+                    <div class="form-group">
+                        <label for="budgetCategory">Category</label>
+                        <select id="budgetCategory" required>
+                            <option value="">Select category</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="budgetAmount">Budget amount (₹)</label>
+                        <input type="number" id="budgetAmount" min="0.01" step="0.01" placeholder="e.g. 5000" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="budgetMonth">Month</label>
+                        <select id="budgetMonth" required>
+                            <option value="1">January</option>
+                            <option value="2">February</option>
+                            <option value="3">March</option>
+                            <option value="4">April</option>
+                            <option value="5">May</option>
+                            <option value="6">June</option>
+                            <option value="7">July</option>
+                            <option value="8">August</option>
+                            <option value="9">September</option>
+                            <option value="10">October</option>
+                            <option value="11">November</option>
+                            <option value="12">December</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="budgetYear">Year</label>
+                        <input type="number" id="budgetYear" min="2000" max="2100" required>
+                    </div>
+
+                    <button type="submit" class="primary-btn">＋ Save Budget</button>
+                    <p id="budgetMessage" class="form-message" aria-live="polite"></p>
+                </form>
+            </article>
+
+            <article class="panel budget-info">
+                <p class="eyebrow">A SMARTER HABIT</p>
+                <h2>Give your money a mission.</h2>
+                <p class="muted">Set a spending limit for each category. Check your progress and make adjustments before you overspend.</p>
+                <div class="budget-illustration">
+                    <span>₹</span>
+                    <div class="orbit orbit-one"></div>
+                    <div class="orbit orbit-two"></div>
+                </div>
+                <p class="muted small-text">Small decisions. Better financial habits.</p>
+            </article>
+        </section>
+
+        <section class="panel budget-list-panel">
+            <div class="panel-header">
+                <div>
+                    <p class="eyebrow">MONTHLY OVERVIEW</p>
+                    <h2>Your Budget Progress</h2>
+                </div>
+                <div class="filter-inline">
+                    <select id="budgetViewMonth" aria-label="Budget month">
+                        <option value="1">January</option>
+                        <option value="2">February</option>
+                        <option value="3">March</option>
+                        <option value="4">April</option>
+                        <option value="5">May</option>
+                        <option value="6">June</option>
+                        <option value="7">July</option>
+                        <option value="8">August</option>
+                        <option value="9">September</option>
+                        <option value="10">October</option>
+                        <option value="11">November</option>
+                        <option value="12">December</option>
+                    </select>
+                    <input type="number" id="budgetViewYear" min="2000" max="2100" aria-label="Budget year">
+                </div>
+            </div>
+
+            <div id="budgetList" class="budget-list">
+                <p class="empty-state">Your monthly budgets will appear here.</p>
+            </div>
+            <p id="budgetListMessage" class="form-message" aria-live="polite"></p>
+        </section>
+    </main>
+</div>
+
+</body>
+</html>

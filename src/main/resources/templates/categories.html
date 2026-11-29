@@ -1,0 +1,103 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SpendWise | Categories</title>
+    <link rel="stylesheet" href="/style.css">
+    <script src="/app.js" defer></script>
+</head>
+<body data-page="categories">
+
+<div class="dashboard">
+    <aside class="sidebar">
+        <a href="/" class="brand">
+            <span class="brand-icon">S</span>
+            <span>SpendWise<span class="brand-dot">.</span></span>
+        </a>
+
+        <p class="menu-label">WORKSPACE</p>
+        <nav class="navigation">
+            <a href="/" class="nav-link"><span>▦</span> Dashboard</a>
+            <a href="/transactions" class="nav-link"><span>↔</span> Transactions</a>
+            <a href="/categories" class="nav-link active"><span>◈</span> Categories</a>
+            <a href="/budget" class="nav-link"><span>◷</span> Budgets</a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <div class="sidebar-glow"></div>
+            <p>YOUR MONEY. YOUR CONTROL.</p>
+            <span>Make every rupee count.</span>
+        </div>
+    </aside>
+
+    <main class="main-content">
+        <header class="topbar">
+            <div>
+                <p class="eyebrow">ORGANIZE YOUR SPENDING</p>
+                <h1>Categories <span class="heading-spark">✦</span></h1>
+                <p class="muted">Give every expense a place.</p>
+            </div>
+        </header>
+
+        <section class="content-grid category-layout">
+            <article class="panel">
+                <div class="panel-header">
+                    <div>
+                        <p class="eyebrow">CUSTOMIZE</p>
+                        <h2>Create a Category</h2>
+                    </div>
+                    <span class="panel-emoji">◈</span>
+                </div>
+
+                <form id="categoryForm">
+                    <div class="form-group">
+                        <label for="categoryName">Category name</label>
+                        <input type="text" id="categoryName" placeholder="e.g. Gym, Travel, Pets" maxlength="60" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="categoryDescription">Description</label>
+                        <textarea id="categoryDescription" rows="4" maxlength="250" placeholder="What belongs in this category?"></textarea>
+                    </div>
+
+                    <button type="submit" class="primary-btn">＋ Create Category</button>
+                    <p id="categoryMessage" class="form-message" aria-live="polite"></p>
+                </form>
+            </article>
+
+            <article class="panel category-info">
+                <p class="eyebrow">STAY ORGANIZED</p>
+                <h2>Know where your money goes.</h2>
+                <p class="muted">Create categories that match your lifestyle. Use them to organize expenses and understand your spending habits.</p>
+                <div class="category-colors">
+                    <span class="color-dot purple"></span>
+                    <span class="color-dot mint"></span>
+                    <span class="color-dot orange"></span>
+                    <span class="color-dot blue"></span>
+                    <span class="color-dot pink"></span>
+                </div>
+                <p class="muted small-text">Your categories. Your system.</p>
+            </article>
+        </section>
+
+        <section class="panel category-list-panel">
+            <div class="panel-header">
+                <div>
+                    <p class="eyebrow">YOUR ORGANIZATION</p>
+                    <h2>All Categories</h2>
+                </div>
+                <span class="record-count" id="categoryCount">0 categories</span>
+            </div>
+
+            <div id="categoryList" class="category-grid">
+                <p class="empty-state">Your categories will appear here.</p>
+            </div>
+            <p id="categoryListMessage" class="form-message" aria-live="polite"></p>
+        </section>
+    </main>
+</div>
+
+</body>
+</html>

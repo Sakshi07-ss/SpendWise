@@ -1,0 +1,25 @@
+
+# Java compiled files
+*.class
+target/
+
+# IDE files
+.vscode/
+.idea/
+*.iml
+
+# H2 database files
+data/
+*.mv.db
+*.trace.db
+
+# Environment and secrets
+.env
+.env.*
+
+# Backup archives
+*.zip
+
+# Operating system files
+.DS_Store
+Thumbs.db

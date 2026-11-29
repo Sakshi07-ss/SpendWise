@@ -1,0 +1,179 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SpendWise | Transactions</title>
+    <link rel="stylesheet" href="/style.css">
+    <script src="/app.js" defer></script>
+</head>
+<body data-page="transactions">
+
+<div class="dashboard">
+    <aside class="sidebar">
+        <a href="/" class="brand">
+            <span class="brand-icon">S</span>
+            <span>SpendWise<span class="brand-dot">.</span></span>
+        </a>
+
+        <p class="menu-label">WORKSPACE</p>
+        <nav class="navigation">
+            <a href="/" class="nav-link"><span>▦</span> Dashboard</a>
+            <a href="/transactions" class="nav-link active"><span>↔</span> Transactions</a>
+            <a href="/categories" class="nav-link"><span>◈</span> Categories</a>
+            <a href="/budget" class="nav-link"><span>◷</span> Budgets</a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <div class="sidebar-glow"></div>
+            <p>YOUR MONEY. YOUR CONTROL.</p>
+            <span>Make every rupee count.</span>
+        </div>
+    </aside>
+
+    <main class="main-content">
+        <header class="topbar">
+            <div>
+                <p class="eyebrow">TRACK EVERY RUPEE</p>
+                <h1>Transactions <span class="heading-spark">✦</span></h1>
+                <p class="muted">Your complete expense history in one place.</p>
+            </div>
+            <a href="/" class="primary-btn header-btn">＋ Add Expense</a>
+        </header>
+
+        <section class="stats-grid">
+            <article class="stat-card stat-purple">
+                <div class="stat-header">
+                    <span>Total Expenses</span>
+                    <span class="stat-icon">₹</span>
+                </div>
+                <h2 id="transactionTotal">₹0.00</h2>
+                <p>All recorded expenses</p>
+            </article>
+
+            <article class="stat-card stat-mint">
+                <div class="stat-header">
+                    <span>Transactions</span>
+                    <span class="stat-icon">↔</span>
+                </div>
+                <h2 id="transactionCount">0</h2>
+                <p>Recorded entries</p>
+            </article>
+
+            <article class="stat-card stat-orange">
+                <div class="stat-header">
+                    <span>This Month</span>
+                    <span class="stat-icon">◷</span>
+                </div>
+                <h2 id="transactionMonthly">₹0.00</h2>
+                <p>Current month's expenses</p>
+            </article>
+        </section>
+
+        <section class="panel transactions-panel">
+            <div class="panel-header">
+                <div>
+                    <p class="eyebrow">YOUR RECORDS</p>
+                    <h2>All Transactions</h2>
+                </div>
+                <span class="record-count" id="recordCount">0 records</span>
+            </div>
+
+            <div class="filter-bar">
+                <div class="search-box">
+                    <span>⌕</span>
+                    <input type="search" id="transactionSearch" placeholder="Search transactions...">
+                </div>
+
+                <select id="transactionFilter" aria-label="Filter by category">
+                    <option value="">All Categories</option>
+                    <option value="Food">Food</option>
+                    <option value="Transport">Transport</option>
+                    <option value="Shopping">Shopping</option>
+                    <option value="Education">Education</option>
+                    <option value="Entertainment">Entertainment</option>
+                    <option value="Health">Health</option>
+                    <option value="Other">Other</option>
+                </select>
+            </div>
+
+            <div class="table-wrapper">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>TRANSACTION</th>
+                            <th>CATEGORY</th>
+                            <th>DATE</th>
+                            <th>AMOUNT</th>
+                            <th>ACTIONS</th>
+                        </tr>
+                    </thead>
+                    <tbody id="transactionsTableBody">
+                        <tr>
+                            <td colspan="5" class="empty-state">Transactions will appear here.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <p id="transactionMessage" class="form-message" aria-live="polite"></p>
+
+        <!-- Edit Expense Modal -->
+        <div id="editExpenseModal" class="modal hidden">
+            <div class="modal-content">
+                <div class="panel-header">
+                    <div>
+                        <p class="eyebrow">UPDATE RECORD</p>
+                        <h2>Edit Expense</h2>
+                    </div>
+                    <button type="button" id="closeEditModal" class="icon-btn" aria-label="Close">✕</button>
+                </div>
+
+                <form id="editExpenseForm">
+                    <input type="hidden" id="editExpenseId">
+
+                    <div class="form-group">
+                        <label for="editTitle">Expense title</label>
+                        <input type="text" id="editTitle" required maxlength="100">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="editAmount">Amount (₹)</label>
+                        <input type="number" id="editAmount" min="0.01" step="0.01" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="editCategory">Category</label>
+                        <select id="editCategory" required>
+                            <option value="Food">Food</option>
+                            <option value="Transport">Transport</option>
+                            <option value="Shopping">Shopping</option>
+                            <option value="Education">Education</option>
+                            <option value="Entertainment">Entertainment</option>
+                            <option value="Health">Health</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="editExpenseDate">Date</label>
+                        <input type="date" id="editExpenseDate" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="editDescription">Description</label>
+                        <textarea id="editDescription" rows="3" maxlength="500"></textarea>
+                    </div>
+
+                    <button type="submit" class="primary-btn">Save Changes</button>
+                    <p id="editMessage" class="form-message" aria-live="polite"></p>
+                </form>
+            </div>
+        </div>
+    </main>
+</div>
+
+</body>
+</html>

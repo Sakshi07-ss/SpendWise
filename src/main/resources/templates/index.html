@@ -1,0 +1,153 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SpendWise | Dashboard</title>
+    <link rel="stylesheet" href="/style.css">
+    <script src="/app.js" defer></script>
+</head>
+<body data-page="dashboard">
+
+<div class="dashboard">
+    <aside class="sidebar">
+        <a href="/" class="brand">
+            <span class="brand-icon">S</span>
+            <span>SpendWise<span class="brand-dot">.</span></span>
+        </a>
+
+        <p class="menu-label">WORKSPACE</p>
+        <nav class="navigation">
+            <a href="/" class="nav-link active"><span>▦</span> Dashboard</a>
+            <a href="/transactions" class="nav-link"><span>↔</span> Transactions</a>
+            <a href="/categories" class="nav-link"><span>◈</span> Categories</a>
+            <a href="/budget" class="nav-link"><span>◷</span> Budgets</a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <div class="sidebar-glow"></div>
+            <p>YOUR MONEY. YOUR CONTROL.</p>
+            <span>Make every rupee count.</span>
+        </div>
+    </aside>
+
+    <main class="main-content">
+        <header class="topbar">
+            <div>
+                <p class="eyebrow">YOUR FINANCIAL SPACE</p>
+                <h1>Dashboard <span class="heading-spark">✦</span></h1>
+                <p class="muted">A clearer picture of where your money goes.</p>
+            </div>
+            <div class="profile">
+                <div class="avatar">A</div>
+                <span>My Account</span>
+            </div>
+        </header>
+
+        <section class="welcome-banner">
+            <div>
+                <span class="banner-tag">✦ SPEND SMARTER</span>
+                <h2>Take control of your money.</h2>
+                <p>Track your spending, understand your habits and stay on budget.</p>
+            </div>
+            <div class="banner-art" aria-hidden="true">₹</div>
+        </section>
+
+        <section class="stats-grid">
+            <article class="stat-card stat-purple">
+                <div class="stat-header">
+                    <span>Total Expenses</span>
+                    <span class="stat-icon">₹</span>
+                </div>
+                <h2 id="totalExpenses">₹0.00</h2>
+                <p>All recorded expenses</p>
+            </article>
+
+            <article class="stat-card stat-mint">
+                <div class="stat-header">
+                    <span>This Month</span>
+                    <span class="stat-icon">◷</span>
+                </div>
+                <h2 id="monthlyExpenses">₹0.00</h2>
+                <p>Current month's spending</p>
+            </article>
+
+            <article class="stat-card stat-orange">
+                <div class="stat-header">
+                    <span>Transactions</span>
+                    <span class="stat-icon">↔</span>
+                </div>
+                <h2 id="transactionCount">0</h2>
+                <p>Total recorded expenses</p>
+            </article>
+        </section>
+
+        <section class="content-grid">
+            <article class="panel recent-panel">
+                <div class="panel-header">
+                    <div>
+                        <p class="eyebrow">YOUR ACTIVITY</p>
+                        <h2>Recent Transactions</h2>
+                    </div>
+                    <a href="/transactions" class="text-link">View all →</a>
+                </div>
+                <div id="recentTransactions" class="transaction-list">
+                    <p class="empty-state">Your transactions will appear here.</p>
+                </div>
+            </article>
+
+            <article class="panel expense-panel">
+                <div class="panel-header">
+                    <div>
+                        <p class="eyebrow">QUICK ACTION</p>
+                        <h2>Add an Expense</h2>
+                    </div>
+                    <span class="panel-emoji">✦</span>
+                </div>
+
+                <form id="expenseForm">
+                    <div class="form-group">
+                        <label for="title">Expense title</label>
+                        <input type="text" id="title" placeholder="e.g. College Canteen" required maxlength="100">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="amount">Amount (₹)</label>
+                        <input type="number" id="amount" placeholder="Enter amount" min="0.01" step="0.01" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="category">Category</label>
+                        <select id="category" required>
+                            <option value="">Choose a category</option>
+                            <option value="Food">Food</option>
+                            <option value="Transport">Transport</option>
+                            <option value="Shopping">Shopping</option>
+                            <option value="Education">Education</option>
+                            <option value="Entertainment">Entertainment</option>
+                            <option value="Health">Health</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="expenseDate">Date</label>
+                        <input type="date" id="expenseDate" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="description">Description <span class="optional">(optional)</span></label>
+                        <textarea id="description" rows="3" maxlength="500" placeholder="Add a note..."></textarea>
+                    </div>
+
+                    <button type="submit" class="primary-btn">＋ Save Expense</button>
+                    <p id="formMessage" class="form-message" aria-live="polite"></p>
+                </form>
+            </article>
+        </section>
+    </main>
+</div>
+
+</body>
+</html>
