@@ -12,6 +12,11 @@ SpendWise is a personal expense management web application built using Java and 
 - **Budget Tracking:** Monitor spending, remaining balances and budget progress.
 - **Persistent Storage:** Store application data using a file-based H2 database.
 - **Responsive UI:** Access the application on desktop and mobile devices.
+  
+## Application Screenshots
+
+### Dashboard
+![SpendWise Dashboard](screenshots/dashboard.png)
 
 ## Tech Stack
 
