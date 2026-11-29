@@ -87,13 +87,13 @@ cd spendwise
 .\mvnw.cmd spring-boot:run
 ```
 
-**4. Open the application**
 
-Visit:
+### 4. Open the application
 
-```text
-http://localhost:8080
-```
+**Live Website:** https://spendwise-4hhv.onrender.com/
+
+**Local Development:** http://localhost:8080
+
 
 ## Database
 
